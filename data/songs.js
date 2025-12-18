@@ -1,0 +1,148 @@
+// Songs Data
+export const songs = [
+  {
+    id: 1,
+    title: 'Midnight Dreams',
+    artist: 'Luna Moon',
+    image: '🎵',
+    duration: 245,
+    genre: 'Electronic',
+    album: 'Night Vibes',
+  },
+  {
+    id: 2,
+    title: 'Electric Pulse',
+    artist: 'Neon Wave',
+    image: '🎸',
+    duration: 198,
+    genre: 'Rock',
+    album: 'Electric Dreams',
+  },
+  {
+    id: 3,
+    title: 'Ocean Breeze',
+    artist: 'Coastal Vibes',
+    image: '🌊',
+    duration: 312,
+    genre: 'Chill',
+    album: 'Beach Sessions',
+  },
+  {
+    id: 4,
+    title: 'City Lights',
+    artist: 'Urban Sound',
+    image: '🌃',
+    duration: 267,
+    genre: 'Hip Hop',
+    album: 'Urban Tales',
+  },
+  {
+    id: 5,
+    title: 'Summer Vibes',
+    artist: 'Beach Party',
+    image: '🏖️',
+    duration: 223,
+    genre: 'Pop',
+    album: 'Summer Collection',
+  },
+  {
+    id: 6,
+    title: 'Mountain Peak',
+    artist: 'Nature Sounds',
+    image: '⛰️',
+    duration: 289,
+    genre: 'Ambient',
+    album: 'Natural World',
+  },
+  {
+    id: 7,
+    title: 'Jazz Night',
+    artist: 'Smooth Jazz',
+    image: '🎷',
+    duration: 334,
+    genre: 'Jazz',
+    album: 'Jazz Collection',
+  },
+  {
+    id: 8,
+    title: 'Rock Anthem',
+    artist: 'Power Rock',
+    image: '🎸',
+    duration: 256,
+    genre: 'Rock',
+    album: 'Rock Legends',
+  },
+  {
+    id: 9,
+    title: 'Starlight',
+    artist: 'Cosmic Dreams',
+    image: '⭐',
+    duration: 278,
+    genre: 'Electronic',
+    album: 'Space Odyssey',
+  },
+  {
+    id: 10,
+    title: 'Rainy Day',
+    artist: 'Moody Blues',
+    image: '🌧️',
+    duration: 301,
+    genre: 'Indie',
+    album: 'Weather Moods',
+  },
+  {
+    id: 11,
+    title: 'Sunset Drive',
+    artist: 'Highway 101',
+    image: '🌅',
+    duration: 234,
+    genre: 'Country',
+    album: 'Road Trips',
+  },
+  {
+    id: 12,
+    title: 'Dance Floor',
+    artist: 'Party Mix',
+    image: '💃',
+    duration: 189,
+    genre: 'Dance',
+    album: 'Club Hits',
+  },
+  {
+    id: 13,
+    title: 'Classical Moment',
+    artist: 'Symphony Orchestra',
+    image: '🎹',
+    duration: 412,
+    genre: 'Classical',
+    album: 'Classical Collection',
+  },
+  {
+    id: 14,
+    title: 'R&B Soul',
+    artist: 'Soul Brothers',
+    image: '🎤',
+    duration: 267,
+    genre: 'R&B',
+    album: 'Soul Sessions',
+  },
+  {
+    id: 15,
+    title: 'Acoustic Fire',
+    artist: 'Guitar Masters',
+    image: '🔥',
+    duration: 245,
+    genre: 'Acoustic',
+    album: 'Unplugged',
+  },
+];
+
+// Featured songs (first 4)
+export const featuredSongs = songs.slice(0, 4);
+
+// Recently played (next 4)
+export const recentSongs = songs.slice(4, 8);
+
+// All other songs
+export const allSongs = songs;
+

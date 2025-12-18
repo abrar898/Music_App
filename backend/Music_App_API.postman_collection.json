@@ -1,0 +1,561 @@
+{
+    "info": {
+        "name": "Music App API",
+        "description": "Complete API collection for Music Application Backend",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "http://localhost:5000/api",
+            "type": "string"
+        }
+    ],
+    "item": [
+        {
+            "name": "Health Check",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "{{baseUrl}}/health",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "health"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Songs",
+            "item": [
+                {
+                    "name": "Get All Songs",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{baseUrl}}/songs?page=1&limit=20",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "songs"
+                            ],
+                            "query": [
+                                {
+                                    "key": "page",
+                                    "value": "1"
+                                },
+                                {
+                                    "key": "limit",
+                                    "value": "20"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Search Songs (JioSaavn)",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{baseUrl}}/songs/search?query=shape of you&page=1&limit=10",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "songs",
+                                "search"
+                            ],
+                            "query": [
+                                {
+                                    "key": "query",
+                                    "value": "shape of you"
+                                },
+                                {
+                                    "key": "page",
+                                    "value": "1"
+                                },
+                                {
+                                    "key": "limit",
+                                    "value": "10"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Trending Songs",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{baseUrl}}/songs/trending?language=english",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "songs",
+                                "trending"
+                            ],
+                            "query": [
+                                {
+                                    "key": "language",
+                                    "value": "english"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Add Song from JioSaavn",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"jiosaavnId\": \"PASTE_SONG_ID_HERE\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/songs/add-from-jiosaavn",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "songs",
+                                "add-from-jiosaavn"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Song by ID",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{baseUrl}}/songs/:songId",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "songs",
+                                ":songId"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "songId",
+                                    "value": ""
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Like Song",
+                    "request": {
+                        "method": "POST",
+                        "url": {
+                            "raw": "{{baseUrl}}/songs/:songId/like",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "songs",
+                                ":songId",
+                                "like"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "songId",
+                                    "value": ""
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Playlists",
+            "item": [
+                {
+                    "name": "Get All Playlists",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{baseUrl}}/playlists",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "playlists"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Create Playlist",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"My Awesome Playlist\",\n  \"description\": \"Best songs collection\",\n  \"creator\": \"User123\",\n  \"isPublic\": true\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/playlists",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "playlists"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Playlist by ID",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{baseUrl}}/playlists/:playlistId",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "playlists",
+                                ":playlistId"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "playlistId",
+                                    "value": ""
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Add Song to Playlist",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"songId\": \"PASTE_SONG_ID_HERE\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/playlists/:playlistId/songs",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "playlists",
+                                ":playlistId",
+                                "songs"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "playlistId",
+                                    "value": ""
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Remove Song from Playlist",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"songId\": \"PASTE_SONG_ID_HERE\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/playlists/:playlistId/songs",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "playlists",
+                                ":playlistId",
+                                "songs"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "playlistId",
+                                    "value": ""
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Follow Playlist",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"follow\": true\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/playlists/:playlistId/follow",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "playlists",
+                                ":playlistId",
+                                "follow"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "playlistId",
+                                    "value": ""
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Artists",
+            "item": [
+                {
+                    "name": "Get All Artists",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{baseUrl}}/artists",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "artists"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Search Artists (JioSaavn)",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{baseUrl}}/artists/search?query=ed sheeran",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "artists",
+                                "search"
+                            ],
+                            "query": [
+                                {
+                                    "key": "query",
+                                    "value": "ed sheeran"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Artist by ID",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{baseUrl}}/artists/:artistId",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "artists",
+                                ":artistId"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "artistId",
+                                    "value": ""
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Artist Songs",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{baseUrl}}/artists/:artistId/songs",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "artists",
+                                ":artistId",
+                                "songs"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "artistId",
+                                    "value": ""
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Follow Artist",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"follow\": true\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/artists/:artistId/follow",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "artists",
+                                ":artistId",
+                                "follow"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "artistId",
+                                    "value": ""
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Genres",
+            "item": [
+                {
+                    "name": "Get All Genres",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{baseUrl}}/genres",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "genres"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Create Genre",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"K-Pop\",\n  \"description\": \"Korean Pop Music\",\n  \"color\": \"#FF1493\",\n  \"popularity\": 90\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/genres",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "genres"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Genre by ID",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{baseUrl}}/genres/:genreId",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "genres",
+                                ":genreId"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "genreId",
+                                    "value": ""
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Genre Songs",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{baseUrl}}/genres/:genreId/songs",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "genres",
+                                ":genreId",
+                                "songs"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "genreId",
+                                    "value": ""
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}
